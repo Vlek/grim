@@ -1,0 +1,3 @@
+class BaseAi:
+
+    def __init__(self) -> None: ...

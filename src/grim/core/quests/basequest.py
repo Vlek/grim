@@ -1,0 +1,3 @@
+class BaseQuest:
+
+    def __init__(self) -> None: ...
