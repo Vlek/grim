@@ -1,7 +1,7 @@
 from pygame import mixer
 from textual import events
 from textual.app import ComposeResult
-from textual.containers import VerticalGroup
+from textual.containers import Center, VerticalGroup
 from textual.screen import Screen
 from textual.widgets import Button, Static
 
@@ -19,22 +19,27 @@ class StartScreen(Screen):
     CSS = """
     Screen {
         align: center middle;
-        width: 100%;
+        width: auto;
         height: 100%;
+        layout: vertical;
     }
+    
     #title {
         align: center top;
         width: auto;
         height: auto;
     }
-    Vertical {
+
+    Button {
         align: center middle;
+        width: auto;
     }
     """
 
     def compose(self) -> ComposeResult:
-        with VerticalGroup():
+        with Center():
             yield Static(logo, id="title")
+        with Center():
             yield Button("Play", id="play")
             yield Button("Quit", id="quit")
 
@@ -44,6 +49,10 @@ class StartScreen(Screen):
                 self.focus_next()
             case "k":
                 self.focus_previous()
+            case "up":
+                self.focus_previous()
+            case "down":
+                self.focus_next()
 
     def on_button_pressed(self, event: Button.Pressed) -> None:
         button_id = event.button.id

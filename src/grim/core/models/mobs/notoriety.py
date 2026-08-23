@@ -2,6 +2,7 @@ from enum import Enum
 
 
 class Notoriety(Enum):
-    innocent = 1
-    criminal = 2
-    murderer = 3
+    Innocent = 1
+    Criminal = 2
+    Murderer = 3
+    Immortal = 4

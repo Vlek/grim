@@ -1,4 +1,5 @@
-from . import Notoriety
+# from . import Notoriety
+
 
 class BaseMob:
     base_hitpoints: int = 30
@@ -14,7 +15,7 @@ class BaseMob:
         self.stamina_max = 1
         self.stamina = self.stamina_max
 
-        self.notoriety: Notoriety
+        # self.notoriety: Notoriety
 
     def calcHitpointsMax(self) -> int:
         return BaseMob.base_hitpoints + self.strength * 2

@@ -1,8 +1,10 @@
 from textual.app import App
 
 from grim import GrimConfig
+from grim.core import GrimCore
 
-from .screens import GameScreen, SaveSelectionScreen, SettingsScreen, StartScreen
+from .screens import (GameScreen, SaveSelectionScreen, SettingsScreen,
+                      StartScreen)
 
 
 class GrimApp(App):
@@ -25,8 +27,9 @@ class GrimApp(App):
     }
     """
 
-    def __init__(self, config: GrimConfig) -> None:
+    def __init__(self, config: GrimConfig, core: GrimCore) -> None:
         self.config = config
+        self.core = core
         super().__init__()
 
     SCREENS = {
