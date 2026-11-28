@@ -34,7 +34,11 @@ class GameScreen(Screen):
     }
     """
 
+    def __init__(self, saveGameData) -> None: ...
+
     def compose(self) -> ComposeResult:
+        self.gamecore = GrimCore()
+
         self.gameLog = RichLog(wrap=True, id="gamelog")
         self.gameInput = Input(id="gameinput")
 
